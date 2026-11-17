@@ -1,4 +1,5 @@
 import type {MovieType} from "../../schemas/movie.schema.ts";
+import {FavoriteButton} from "../FavoriteButton/FavoriteButton.tsx";
 
 type MovieCardProps = {
     movie: MovieType
@@ -18,6 +19,9 @@ type MovieCardProps = {
                  : 'https://placehold.co/500x750'
                 }
                 alt={props.movie.title}
+            />
+            <FavoriteButton
+             movieId = {props.movie.id}
             />
         </div>
     )
