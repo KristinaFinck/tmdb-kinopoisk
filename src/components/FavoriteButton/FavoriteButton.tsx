@@ -1,4 +1,6 @@
-import {useState} from "react";
+import { useDispatch, useSelector } from 'react-redux'
+import {addFavorite, removeFavorite} from "../../features/favorites/favoritesSlice.ts";
+import type {RootState} from "../../app/store.ts";
 
 type FavoriteButtonProps = {
     movieId: number
@@ -6,16 +8,19 @@ type FavoriteButtonProps = {
 
 export const FavoriteButton = (props: FavoriteButtonProps) => {
 
-    const [isFavorite, setIsFavorite] = useState(false)
-
+    const dispatch = useDispatch()
+    const favoriteIds = useSelector((state: RootState) => state.favorites.favoriteIds)
+    const isFavoriteFromStore = favoriteIds.includes(props.movieId)
    const  handleFavoriteClick = () => {
-        setIsFavorite(!isFavorite)
-        console.log(props.movieId)
-    }
+        if(isFavoriteFromStore) {
+            dispatch(removeFavorite(props.movieId))
+        }else {
+        dispatch(addFavorite(props.movieId))
+    }}
     return (
         <button
         onClick={handleFavoriteClick}>
-            {isFavorite? "в избранном" :  "в избранное" }
+            {isFavoriteFromStore? "в избранном" :  "в избранное" }
         </button>
     )
 }

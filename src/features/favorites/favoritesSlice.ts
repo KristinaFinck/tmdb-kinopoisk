@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction  } from '@reduxjs/toolkit'
+
 const initialState = {
     favoriteIds: [] as number []
 }
@@ -19,4 +20,4 @@ const favoriteSlice = createSlice ({
 })
 export const { addFavorite, removeFavorite } = favoriteSlice.actions
 
-export default favoriteSlice.reducer
+export const  favoritesReducer = favoriteSlice.reducer
