@@ -1,6 +1,6 @@
 import { baseApi } from './../app/api/baseApi.ts'
-import type {PopularMoviesType} from "../schemas/movie.schema";
-import {popularMoviesSchema} from "../schemas/movie.schema";
+import type {MovieType, PopularMoviesType} from "../schemas/movie.schema";
+import {movieSchema, popularMoviesSchema} from "../schemas/movie.schema";
 
 export const moviesApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
@@ -9,8 +9,15 @@ export const moviesApi = baseApi.injectEndpoints({
        transformResponse: (response: unknown) => {
            return popularMoviesSchema.parse(response)
        }
-   })
+   }),
+        getMovieById: build.query<MovieType, number>({
+query: (movieId) => `/movie/${movieId}`,
+            transformResponse: (response: unknown) => {
+                return movieSchema.parse(response)
+            }
+        })
     }),
 
+
 })
-export const { useGetPopularMoviesQuery } = moviesApi
+export const { useGetPopularMoviesQuery, useGetMovieByIdQuery } = moviesApi
