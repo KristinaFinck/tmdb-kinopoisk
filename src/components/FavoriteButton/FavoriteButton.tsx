@@ -1,26 +1,30 @@
 import { useDispatch, useSelector } from 'react-redux'
-import {addFavorite, removeFavorite} from "../../features/favorites/favoritesSlice.ts";
+import {addFavorite, removeFavoriteById} from "../../features/favorites/favoritesSlice.ts";
 import type {RootState} from "../../app/store.ts";
+import type {MovieType} from "../../schemas/movie.schema.ts";
 
 type FavoriteButtonProps = {
-    movieId: number
+    movie: MovieType
 }
 
 export const FavoriteButton = (props: FavoriteButtonProps) => {
 
     const dispatch = useDispatch()
-    const favoriteIds = useSelector((state: RootState) => state.favorites.favoriteIds)
-    const isFavoriteFromStore = favoriteIds.includes(props.movieId)
+    const favorites = useSelector((state: RootState) => state.favorites.favorites)
+    // First favorites is the Redux slice key,
+// second favorites is the array of favorite movies
+    const isMovieInFavorites = favorites.some( favorite => props.movie.id === favorite.id )
+    // Check if the current movie is already in favorites by comparing IDs
    const  handleFavoriteClick = () => {
-        if(isFavoriteFromStore) {
-            dispatch(removeFavorite(props.movieId))
+        if(isMovieInFavorites) {
+            dispatch(removeFavoriteById(props.movie.id))
         }else {
-        dispatch(addFavorite(props.movieId))
+        dispatch(addFavorite(props.movie))
     }}
     return (
         <button
         onClick={handleFavoriteClick}>
-            {isFavoriteFromStore? "в избранном" :  "в избранное" }
+            {isMovieInFavorites? "в избранном" :  "в избранное" }
         </button>
     )
 }

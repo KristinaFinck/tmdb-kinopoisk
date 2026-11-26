@@ -1,14 +1,16 @@
 import {useSelector } from 'react-redux'
 import type {RootState} from "../../app/store.ts";
-import {FavoriteMovie} from "../../components/FavoriteMovie/FavoriteMovie.tsx";
+import {MovieCard} from "../../components/ MovieCard/MovieCard.tsx";
 
 export const FavoritesPage = () => {
 
-    const favoriteIds = useSelector((state: RootState) => state.favorites.favoriteIds)
-
+    const favoritesMovies = useSelector((state: RootState) => state.favorites.favorites)
+   if(favoritesMovies.length === 0){
+       return <h1> У вас пока нет избранных фильмов</h1>
+   }
     return (
         <>
-            {favoriteIds.map(id => (<FavoriteMovie key={id} movieId={id} />))}
+            { favoritesMovies.map(el => (<MovieCard key={el.id} movie={el} />))}
         </>
     )
 }

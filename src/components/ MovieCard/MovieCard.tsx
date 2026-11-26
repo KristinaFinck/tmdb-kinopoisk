@@ -21,7 +21,7 @@ type MovieCardProps = {
                 alt={props.movie.title}
             />
             <FavoriteButton
-             movieId = {props.movie.id}
+             movie = {props.movie}
             />
         </div>
     )
