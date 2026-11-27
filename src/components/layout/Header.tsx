@@ -1,6 +1,6 @@
-import {PATH} from "../common"
+import {PATH} from "../../common"
 import {NavLink} from "react-router-dom";
-import { useTheme } from "./../context/useTheme.ts"
+import { useTheme } from "../../context/useTheme.ts"
 
 export const Header = () => {
     const { theme, toggleTheme } = useTheme();

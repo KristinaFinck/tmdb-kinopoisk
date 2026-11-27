@@ -1,7 +1,7 @@
 import {Route, Routes} from "react-router-dom";
 import {PATH} from "./common"
 import {MainPage,FilteredMoviesPage, CategoryMoviesPage, SearchPage, FavoritesPage} from "./pages";
-import {Layout} from "./components/Layout/Layout.tsx";
+import {Layout} from "./components/layout/Layout/Layout.tsx";
 
 
 function App() {
