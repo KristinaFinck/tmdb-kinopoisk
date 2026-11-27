@@ -10,7 +10,7 @@ type FavoriteButtonProps = {
 export const FavoriteButton = (props: FavoriteButtonProps) => {
 
     const dispatch = useDispatch()
-    const favorites = useSelector((state: RootState) => state.favorites.favorites)
+    const favorites = useSelector((state: RootState) => state.favorite.favoriteMovies)
     // First favorites is the Redux slice key,
 // second favorites is the array of favorite movies
     const isMovieInFavorites = favorites.some( favorite => props.movie.id === favorite.id )

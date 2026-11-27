@@ -4,7 +4,7 @@ import {MovieCard} from "../../components/ MovieCard/MovieCard.tsx";
 
 export const FavoritesPage = () => {
 
-    const favoritesMovies = useSelector((state: RootState) => state.favorites.favorites)
+    const favoritesMovies = useSelector((state: RootState) => state.favorite.favoriteMovies)
    if(favoritesMovies.length === 0){
        return <h1> У вас пока нет избранных фильмов</h1>
    }
