@@ -2,7 +2,7 @@ import {favoriteReducer} from "../features/favorites/favoritesSlice.ts";
 import { configureStore } from '@reduxjs/toolkit'
 import { setupListeners } from '@reduxjs/toolkit/query'
 import {baseApi} from "./api/baseApi.ts";
-import {getFavorites, saveFavorites} from "../common/utils/LocalStorage.ts";
+import {saveFavorites} from "../common/utils/LocalStorage.ts";
 
 
 

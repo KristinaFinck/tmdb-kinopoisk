@@ -1,5 +1,6 @@
 import {useGetPopularMoviesQuery} from "../../services/moviesApi.ts";
 import {MovieCard} from "../../components/ MovieCard/MovieCard.tsx";
+import {WelcomeSection} from "./WelcomeSection/WelcomeSection.tsx";
 
 export const MainPage = () => {
 
@@ -13,6 +14,8 @@ export const MainPage = () => {
 
     return (
         <>
+            <WelcomeSection movies={data?.results?? []}/>
+            {/* ?? uses a default value only if the left operand is null or undefined */}
        <h1> Фильмы: </h1>
             {data?.results.map((movie) => (
                 <MovieCard key={movie.id} movie={movie} />
