@@ -1,7 +1,8 @@
 import type {MovieType} from "../../../schemas/movie.schema.ts";
 import s from './WelcomeSection.module.css'
 import {useState} from "react";
-import {useSelector} from "react-redux";
+import {createSearchParams, useNavigate} from "react-router-dom";
+import {PATH} from "../../../common"
 type WelcomeSectionProps = {
     movies: MovieType []
 }
@@ -19,18 +20,31 @@ export const WelcomeSection = ({movies}: WelcomeSectionProps) => {
     const backdropUrl = randomBackdropPath
         ? `${imageBaseUrl}${backdropSize}${randomBackdropPath}`
         :  'https://placehold.co/1280x720'
+const navigate = useNavigate()
 
+    const searchParams = createSearchParams(
+
+        {
+            query: inputValue
+        }
+    )
     return (
          <div>
-             <form>
+             <form onSubmit={e => {e.preventDefault()
+              navigate({
+                  pathname: PATH.SEARCH,
+                  search: searchParams.toString()
+              })
+             }}>
                  <input
                      value={inputValue}
-                     onChange={e => setInputValue(e.target.value)}
+                     onChange={e => setInputValue(e.currentTarget.value)}
                      type="search"
                      name="title"
                      placeholder="Enter a movie title"
                  />
-                 <button type="submit" disabled={!inputValue.trim()}>Search</button>
+                 <button type="submit"
+                         disabled={!inputValue.trim()}>Search</button>
              </form>
 
         <section className={s.welcomeSection} style={{backgroundImage: `url(${backdropUrl})`}}>
