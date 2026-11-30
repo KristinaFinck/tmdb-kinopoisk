@@ -1,6 +1,7 @@
 import type {MovieType} from "../../../schemas/movie.schema.ts";
 import s from './WelcomeSection.module.css'
 import {useState} from "react";
+import {useSelector} from "react-redux";
 type WelcomeSectionProps = {
     movies: MovieType []
 }
@@ -12,6 +13,7 @@ export const WelcomeSection = ({movies}: WelcomeSectionProps) => {
         const randomIndex = Math.floor(Math.random() * moviesWithBackdrop.length)
         return moviesWithBackdrop[randomIndex]?.backdrop_path
     } )
+    const[inputValue, setInputValue] = useState('')
     const imageBaseUrl = 'https://image.tmdb.org/t/p/'
     const backdropSize = 'w500'
     const backdropUrl = randomBackdropPath
@@ -19,9 +21,23 @@ export const WelcomeSection = ({movies}: WelcomeSectionProps) => {
         :  'https://placehold.co/1280x720'
 
     return (
+         <div>
+             <form>
+                 <input
+                     value={inputValue}
+                     onChange={e => setInputValue(e.target.value)}
+                     type="search"
+                     name="title"
+                     placeholder="Enter a movie title"
+                 />
+                 <button type="submit" disabled={!inputValue.trim()}>Search</button>
+             </form>
+
         <section className={s.welcomeSection} style={{backgroundImage: `url(${backdropUrl})`}}>
             <h1>Welcome</h1>
             <p>Discover millions of movies</p>
+
         </section>
+         </div>
     )
 }
