@@ -15,9 +15,21 @@ query: (movieId) => `/movie/${movieId}`,
             transformResponse: (response: unknown) => {
                 return movieSchema.parse(response)
             }
-        })
+        }),
+        searchMovies: build.query<MoviesResponseType , string>({
+            query:(movieTitle) => {
+                return {
+                url: `/search/movie`,
+                    params: {
+                        query: movieTitle
+                    }}
+            },
+            transformResponse: (response: unknown) => {
+            return moviesResponseSchema.parse(response)
+        }
     }),
 
+    })
 
 })
-export const { useGetPopularMoviesQuery, useGetMovieByIdQuery } = moviesApi
+export const { useGetPopularMoviesQuery, useGetMovieByIdQuery, useSearchMoviesQuery } = moviesApi
