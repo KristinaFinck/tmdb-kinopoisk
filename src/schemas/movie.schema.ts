@@ -11,10 +11,11 @@ export const movieSchema = z.object({
 })
 export type MovieType = z.infer<typeof movieSchema>
 
-export const popularMoviesSchema = z.object({
+export const moviesResponseSchema = z.object({
     page: z.number(),
+
     results: z.array(movieSchema),
     total_pages: z.number(),
     total_results: z.number()
 })
-export type PopularMoviesType = z.infer<typeof popularMoviesSchema>
+export type MoviesResponseType = z.infer<typeof moviesResponseSchema>
