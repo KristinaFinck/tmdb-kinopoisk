@@ -1,6 +1,7 @@
 import {useSearchParams} from "react-router-dom";
 import {useSearchMoviesQuery} from "../../services/moviesApi.ts";
 import {MovieCard} from "../../components/ MovieCard/MovieCard.tsx";
+import {MovieSearchForm} from "../../components/MovieSearchForm/MovieSearchForm.tsx";
 
 export const SearchPage = () => {
     const [searchParams] = useSearchParams()
@@ -10,6 +11,7 @@ export const SearchPage = () => {
     })
     return (
     <>
+        <MovieSearchForm />
         <h1>Search Page</h1>
         {!movieSearchTitle && <p>Enter a movie title to start searching </p>}
         {isSuccess && data?.results.length === 0
