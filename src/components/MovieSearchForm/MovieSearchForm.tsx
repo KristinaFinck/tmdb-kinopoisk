@@ -1,20 +1,29 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {createSearchParams, useNavigate} from "react-router-dom";
 import {PATH} from "../../common";
+import {useSearchParams} from "react-router-dom";
 
 export const MovieSearchForm = () => {
-    const[inputValue, setInputValue] = useState('')
+
+const [searchParams]  = useSearchParams()
+    const movieSearchTitle = (searchParams.get('query') ?? '').trim()
+    const[inputValue, setInputValue] = useState(movieSearchTitle)
     const navigate = useNavigate()
-    const searchParams = createSearchParams(
+    const searchParamsFromURL = createSearchParams(
         {
             query: inputValue
         }
     )
+
+    useEffect(() => {
+        setInputValue(movieSearchTitle)
+    }, [movieSearchTitle])
+
     return(
             <form onSubmit={e => {e.preventDefault()
                 navigate({
                     pathname: PATH.SEARCH,
-                    search: searchParams.toString()
+                    search: searchParamsFromURL.toString()
                 })
             }}>
                 <input
@@ -26,6 +35,7 @@ export const MovieSearchForm = () => {
                 />
                 <button type="submit"
                         disabled={!inputValue.trim()}>Search</button>
+
             </form>
     )
 }
