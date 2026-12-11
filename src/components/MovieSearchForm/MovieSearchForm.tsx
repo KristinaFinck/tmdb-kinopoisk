@@ -5,7 +5,7 @@ import {useSearchParams} from "react-router-dom";
 
 export const MovieSearchForm = () => {
 
-const [searchParams]  = useSearchParams()
+const [searchParams, setSearchParams]  = useSearchParams()
     const movieSearchTitle = (searchParams.get('query') ?? '').trim()
     const[inputValue, setInputValue] = useState(movieSearchTitle)
     const navigate = useNavigate()
@@ -28,7 +28,12 @@ const [searchParams]  = useSearchParams()
             }}>
                 <input
                     value={inputValue}
-                    onChange={e => setInputValue(e.currentTarget.value)}
+                    onChange={e => {
+                        const value = e.currentTarget.value
+                             setInputValue(value)
+                        if(!value) {
+                            setSearchParams({})}
+                    }}
                     type="search"
                     name="title"
                     placeholder="Enter a movie title"

@@ -6,7 +6,7 @@ import {MovieSearchForm} from "../../components/MovieSearchForm/MovieSearchForm.
 export const SearchPage = () => {
     const [searchParams] = useSearchParams()
     const movieSearchTitle = (searchParams.get('query') ?? '').trim()
-    const {data, isSuccess} = useSearchMoviesQuery(movieSearchTitle, {
+    const {currentData, isSuccess} = useSearchMoviesQuery(movieSearchTitle, {
         skip: !movieSearchTitle
     })
     return (
@@ -14,12 +14,12 @@ export const SearchPage = () => {
         <MovieSearchForm />
         <h1>Search Page</h1>
         {!movieSearchTitle && <p>Enter a movie title to start searching </p>}
-        {isSuccess && data?.results.length === 0
+        {isSuccess && currentData?.results.length === 0
         && (
                 <p>No matches found for "{movieSearchTitle}"</p>
             )}
         {
-            data?.results.map(el => (
+            currentData?.results.map(el => (
                 <MovieCard key={el.id} movie={el} />
             ))
 
