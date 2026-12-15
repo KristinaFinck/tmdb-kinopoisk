@@ -6,8 +6,8 @@ type MoviesCategory = 'popular' | 'top_rated' | 'upcoming' | 'now_playing'
 
 export const moviesApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
-        getPopularMovies: build.query<MoviesResponseType, void>({
-            query: () => '/movie/popular',
+        getMoviesByCategory: build.query<MoviesResponseType, MoviesCategory>({
+            query: (category) => `/movie/${category}`,
             transformResponse: (response: unknown) => {
                 return moviesResponseSchema.parse(response)
             }
@@ -31,12 +31,7 @@ export const moviesApi = baseApi.injectEndpoints({
                 return moviesResponseSchema.parse(response)
             }
         }),
-        getMoviesByCategory: build.query<MoviesResponseType, MoviesCategory>({
-            query: (category) => `/movie/${category}`,
-            transformResponse: (response: unknown) => {
-                return moviesResponseSchema.parse(response)
-            }
-        }),
+
     })
 })
-export const { useGetPopularMoviesQuery, useGetMovieByIdQuery, useSearchMoviesQuery, useGetMoviesByCategoryQuery } = moviesApi
+export const {useGetMovieByIdQuery, useSearchMoviesQuery, useGetMoviesByCategoryQuery } = moviesApi
