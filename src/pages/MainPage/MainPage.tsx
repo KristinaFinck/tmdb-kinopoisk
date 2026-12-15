@@ -1,6 +1,6 @@
 import {useGetMoviesByCategoryQuery} from "../../services/moviesApi.ts";
 import {WelcomeSection} from "./WelcomeSection/WelcomeSection.tsx";
-import {MovieSection} from "../../components/MovieSection/MovieSection.tsx";
+import {MovieSection} from "../../components/MovieSection/MovieSection.tsx"
 
 export const MainPage = () => {
 
