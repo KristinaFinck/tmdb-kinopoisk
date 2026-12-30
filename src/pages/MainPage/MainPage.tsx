@@ -5,23 +5,28 @@ import {MovieSection} from "../../components/MovieSection/MovieSection.tsx"
 export const MainPage = () => {
 
     const {
-        data: popularsMoviesData,
+        data: popularMoviesData,
         isLoading: isPopularMoviesLoading,
         error: popularMoviesError
     } = useGetMoviesByCategoryQuery('popular')
 
     const {
+        data: topRatedMoviesData,
+        isLoading: isTopRatedMoviesLoading,
+        error: topRatedMoviesError
+    } = useGetMoviesByCategoryQuery('top_rated')
+
+    const {
         data: upcomingMoviesData,
-        isLoading: upcomingMoviesoading,
+        isLoading: isUpcomingMoviesLading,
         error: upcomingMoviesError
     } = useGetMoviesByCategoryQuery('upcoming')
 
     const {
-        data:
-            topRatedMoviesData,
-        isLoading: isTopRatedMoviesLoading,
-        error: topRatedMoviesError
-    } = useGetMoviesByCategoryQuery('top_rated')
+        data: nowPlayingMoviesData,
+        isLoading: isNowPlayingMoviesLoading,
+        error: nowPlayingMoviesError
+    } = useGetMoviesByCategoryQuery('now_playing')
 
     if (isPopularMoviesLoading) {
         return <h1>Загрузка фильмов...</h1>
@@ -32,15 +37,12 @@ export const MainPage = () => {
 
     return (
         <>
-            <WelcomeSection movies={popularsMoviesData?.results ?? []}/>
+            <WelcomeSection movies={popularMoviesData?.results ?? []}/>
             {/* ?? uses a default value only if the left operand is null or undefined */}
-            <h1> Фильмы: </h1>
-            {/*{data?.results.map((movie) => (*/}
-            {/*    <MovieCard key={movie.id} movie={movie} />*/}
-            {/*    ))}*/}
-            <MovieSection movies={popularsMoviesData?.results ?? []} title={"Popular Movies"}/>
+            <MovieSection movies={popularMoviesData?.results ?? []} title={"Popular Movies"}/>
             <MovieSection movies={topRatedMoviesData?.results ?? []} title={"Top Rated Movies"}/>
             <MovieSection movies={upcomingMoviesData?.results ?? []} title={"Upcoming Movies"}/>
+            <MovieSection movies={nowPlayingMoviesData?.results?? []} title={"Now Playing Movies"} />
         </>
     )
 }
