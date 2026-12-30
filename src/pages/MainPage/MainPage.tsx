@@ -9,29 +9,38 @@ export const MainPage = () => {
         isLoading: isPopularMoviesLoading,
         error: popularMoviesError
     } = useGetMoviesByCategoryQuery('popular')
+
+    const {
+        data: upcomingMoviesData,
+        isLoading: upcomingMoviesoading,
+        error: upcomingMoviesError
+    } = useGetMoviesByCategoryQuery('upcoming')
+
     const {
         data:
             topRatedMoviesData,
         isLoading: isTopRatedMoviesLoading,
         error: topRatedMoviesError
     } = useGetMoviesByCategoryQuery('top_rated')
+
     if (isPopularMoviesLoading) {
         return <h1>Загрузка фильмов...</h1>
     }
-    if(popularMoviesError) {
+    if (popularMoviesError) {
         return <h1> Не удалось загрузить фильмы </h1>
     }
 
     return (
         <>
-            <WelcomeSection movies={popularsMoviesData?.results?? []}/>
+            <WelcomeSection movies={popularsMoviesData?.results ?? []}/>
             {/* ?? uses a default value only if the left operand is null or undefined */}
-       <h1> Фильмы: </h1>
+            <h1> Фильмы: </h1>
             {/*{data?.results.map((movie) => (*/}
             {/*    <MovieCard key={movie.id} movie={movie} />*/}
             {/*    ))}*/}
-            <MovieSection movies={popularsMoviesData?.results?? []} title={"Popular Movies"} />
-            <MovieSection movies={topRatedMoviesData?.results?? []} title={"Top Rated Movies"} />
+            <MovieSection movies={popularsMoviesData?.results ?? []} title={"Popular Movies"}/>
+            <MovieSection movies={topRatedMoviesData?.results ?? []} title={"Top Rated Movies"}/>
+            <MovieSection movies={upcomingMoviesData?.results ?? []} title={"Upcoming Movies"}/>
         </>
     )
 }
