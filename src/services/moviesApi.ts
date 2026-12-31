@@ -2,7 +2,7 @@ import { baseApi } from './../app/api/baseApi.ts'
 import type {MovieType, MoviesResponseType} from "../schemas/movie.schema";
 import {movieSchema, moviesResponseSchema} from "../schemas/movie.schema";
 
-type MoviesCategory = 'popular' | 'top_rated' | 'upcoming' | 'now_playing'
+export type MoviesCategory = 'popular' | 'top_rated' | 'upcoming' | 'now_playing'
 
 export const moviesApi = baseApi.injectEndpoints({
     endpoints: (build) => ({

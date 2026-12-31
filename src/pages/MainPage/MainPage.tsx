@@ -39,10 +39,10 @@ export const MainPage = () => {
         <>
             <WelcomeSection movies={popularMoviesData?.results ?? []}/>
             {/* ?? uses a default value only if the left operand is null or undefined */}
-            <MovieSection movies={popularMoviesData?.results ?? []} title={"Popular Movies"}/>
-            <MovieSection movies={topRatedMoviesData?.results ?? []} title={"Top Rated Movies"}/>
-            <MovieSection movies={upcomingMoviesData?.results ?? []} title={"Upcoming Movies"}/>
-            <MovieSection movies={nowPlayingMoviesData?.results?? []} title={"Now Playing Movies"} />
+            <MovieSection movies={popularMoviesData?.results ?? []} title={"Popular Movies"} category={'popular'}/>
+            <MovieSection movies={topRatedMoviesData?.results ?? []} title={"Top Rated Movies"} category={'top_rated'}/>
+            <MovieSection movies={upcomingMoviesData?.results ?? []} title={"Upcoming Movies"} category={'upcoming'}/>
+            <MovieSection movies={nowPlayingMoviesData?.results?? []} title={"Now Playing Movies"} category={'now_playing'}/>
         </>
     )
 }
